@@ -1,0 +1,51 @@
+name: Sync B2.50 iCal for Booking.com
+
+on:
+  schedule:
+    # Run automatically every 20 minutes
+    - cron: "*/20 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-b250-ical
+  cancel-in-progress: false
+
+jobs:
+  export-ical:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Export B2.50 availability to docs/b250.ics
+        env:
+          GOOGLE_CLIENT_ID: ${{ secrets.GOOGLE_CLIENT_ID }}
+          GOOGLE_CLIENT_SECRET: ${{ secrets.GOOGLE_CLIENT_SECRET }}
+          GOOGLE_REFRESH_TOKEN: ${{ secrets.GOOGLE_REFRESH_TOKEN }}
+          B250_SPREADSHEET_ID: ${{ vars.B250_SPREADSHEET_ID || '1UcSmG1vTZpmaW_6z07byyA3u_T7YFh6H1lElXlmKtzw' }}
+          B250_COLOR_RULES_JSON: ${{ vars.B250_COLOR_RULES_JSON }}
+        run: npm run ical:b250
+
+      - name: Commit updated iCal if availability changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/b250.ics docs/b250-status.json
+          if git diff --cached --quiet; then
+            echo "No calendar changes detected."
+          else
+            git commit -m "chore(ical): update B2.50 availability for Booking.com"
+            git push
+          fi

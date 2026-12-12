@@ -1,0 +1,45 @@
+{
+  "spreadsheet_id": "1UcSmG1vTZpmaW_6z07byyA3u_T7YFh6H1lElXlmKtzw",
+  "title": "Mộc Nhiên Villa",
+  "tabs": [
+    {
+      "tab": "Tháng 12/2026",
+      "booked": 13,
+      "available": 7
+    },
+    {
+      "tab": "Tháng 1/2027",
+      "booked": 8,
+      "available": 23
+    }
+  ],
+  "booked_days": 21,
+  "available_days": 30,
+  "booked_ranges": [
+    {
+      "start": "2026-12-12",
+      "endExclusive": "2026-12-17",
+      "nights": 5
+    },
+    {
+      "start": "2026-12-24",
+      "endExclusive": "2027-01-02",
+      "nights": 9
+    },
+    {
+      "start": "2027-01-08",
+      "endExclusive": "2027-01-13",
+      "nights": 5
+    },
+    {
+      "start": "2027-01-20",
+      "endExclusive": "2027-01-21",
+      "nights": 1
+    },
+    {
+      "start": "2027-01-29",
+      "endExclusive": "2027-01-30",
+      "nights": 1
+    }
+  ]
+}
