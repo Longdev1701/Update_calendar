@@ -5,7 +5,7 @@
     {
       "tab": "Tháng 12/2026",
       "booked": 8,
-      "available": 1
+      "available": 0
     },
     {
       "tab": "Tháng 1/2027",
@@ -14,7 +14,7 @@
     }
   ],
   "booked_days": 18,
-  "available_days": 22,
+  "available_days": 21,
   "booked_ranges": [
     {
       "start": "2026-12-24",
