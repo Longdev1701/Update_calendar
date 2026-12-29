@@ -9,8 +9,8 @@
     },
     {
       "tab": "Tháng 1/2027",
-      "booked": 11,
-      "available": 20
+      "booked": 12,
+      "available": 19
     },
     {
       "tab": "Tháng 2/2027",
@@ -18,13 +18,13 @@
       "available": 27
     }
   ],
-  "booked_days": 15,
-  "available_days": 47,
+  "booked_days": 16,
+  "available_days": 46,
   "booked_ranges": [
     {
       "start": "2026-12-29",
-      "endExclusive": "2027-01-02",
-      "nights": 4
+      "endExclusive": "2027-01-03",
+      "nights": 5
     },
     {
       "start": "2027-01-07",
