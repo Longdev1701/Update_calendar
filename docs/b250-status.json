@@ -3,11 +3,6 @@
   "title": "Mộc Nhiên Villa",
   "tabs": [
     {
-      "tab": "Tháng 12/2026",
-      "booked": 1,
-      "available": 0
-    },
-    {
       "tab": "Tháng 1/2027",
       "booked": 12,
       "available": 19
@@ -18,13 +13,13 @@
       "available": 27
     }
   ],
-  "booked_days": 14,
+  "booked_days": 13,
   "available_days": 46,
   "booked_ranges": [
     {
-      "start": "2026-12-31",
+      "start": "2027-01-01",
       "endExclusive": "2027-01-03",
-      "nights": 3
+      "nights": 2
     },
     {
       "start": "2027-01-07",
